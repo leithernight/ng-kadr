@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Новогодний «Стоп-кадр» — Семейный конкурс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Festive ambient studio background -->
+  <div class="studio-bg" aria-hidden="true">
+    <div class="studio-spotlight"></div>
+    <div class="studio-beams"></div>
+    <div class="studio-vignette"></div>
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Delicate New Year fairy lights across top -->
+    <svg class="garland-svg" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,10 Q120,44 240,14 T480,16 T720,14 T960,18 T1200,14 T1440,12" fill="none" stroke="rgba(217, 177, 92, 0.34)" stroke-width="1.6" />
+      <g class="garland-bulbs">
+        <circle class="bulb bulb-gold" cx="72" cy="24" r="4.2" />
+        <circle class="bulb bulb-warm" cx="156" cy="28" r="3.8" />
+        <circle class="bulb bulb-ruby" cx="240" cy="14" r="4.2" />
+        <circle class="bulb bulb-gold" cx="328" cy="26" r="4" />
+        <circle class="bulb bulb-warm" cx="410" cy="28" r="3.8" />
+        <circle class="bulb bulb-emerald" cx="480" cy="16" r="4.2" />
+        <circle class="bulb bulb-gold" cx="566" cy="27" r="4" />
+        <circle class="bulb bulb-ruby" cx="648" cy="25" r="3.8" />
+        <circle class="bulb bulb-warm" cx="720" cy="14" r="4.5" />
+        <circle class="bulb bulb-gold" cx="806" cy="26" r="4" />
+        <circle class="bulb bulb-emerald" cx="888" cy="28" r="3.8" />
+        <circle class="bulb bulb-gold" cx="960" cy="18" r="4.2" />
+        <circle class="bulb bulb-ruby" cx="1046" cy="28" r="4" />
+        <circle class="bulb bulb-warm" cx="1128" cy="24" r="3.8" />
+        <circle class="bulb bulb-gold" cx="1200" cy="14" r="4.2" />
+        <circle class="bulb bulb-warm" cx="1290" cy="27" r="4" />
+        <circle class="bulb bulb-ruby" cx="1376" cy="22" r="3.8" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Main full-viewport application shell -->
+  <div id="app" class="app-shell">
+
+    <!-- Persistent subtle host utility bar (top-left) -->
+    <div class="utility-controls">
+      <button id="btn-menu" class="icon-btn" type="button" title="Навигация ведущего" aria-label="Навигация ведущего">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+      </button>
+      <button id="btn-fullscreen" class="icon-btn" type="button" title="На весь экран" aria-label="На весь экран">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ==================== SCREEN 1: WELCOME ==================== -->
+    <section id="screen-welcome" class="screen active" aria-label="Стартовый экран">
+      <div class="welcome-card">
+        <div class="emblem-wrap" aria-hidden="true">
+          <div class="emblem-ring outer"></div>
+          <div class="emblem-ring inner"></div>
+          <svg class="emblem-star" viewBox="0 0 64 64" width="54" height="54">
+            <defs>
+              <linearGradient id="goldStar" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff4c4" />
+                <stop offset="50%" stop-color="#e5b95c" />
+                <stop offset="100%" stop-color="#9e7222" />
+              </linearGradient>
+            </defs>
+            <path d="M32 4 L38.5 22.5 L58 24 L43 36.5 L48 56 L32 45 L16 56 L21 36.5 L6 24 L25.5 22.5 Z" fill="url(#goldStar)" stroke="#fff7d6" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <p class="eyebrow">Новогодний семейный киноквиз</p>
+        <h1 class="main-title">Конкурс «Стоп-кадр»</h1>
+        <p class="subtitle">Угадайте спрятанную деталь из любимых новогодних фильмов</p>
+
+        <div class="rules-grid">
+          <div class="rule-pill">
+            <span class="rule-icon">🎬</span>
+            <div>
+              <strong>10 уровней</strong>
+              <span>Классика кино и мультфильмов</span>
+            </div>
+          </div>
+          <div class="rule-pill">
+            <span class="rule-icon">⏱️</span>
+            <div>
+              <strong>30 секунд на кадр</strong>
+              <span>Запишите букву A, B, C или D на листочек</span>
+            </div>
+          </div>
+          <div class="rule-pill">
+            <span class="rule-icon">🍬</span>
+            <div>
+              <strong>Без проигравших</strong>
+              <span>За каждый верный ответ — конфетка!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="welcome-actions">
+          <button id="btn-start-game" class="millionaire-cta" type="button">
+            <span class="cta-inner">
+              <span class="cta-diamond">◆</span>
+              <span>Начать конкурс</span>
+              <span class="cta-diamond">◆</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: STAGE (PLAY & REVIEW) ==================== -->
+    <section id="screen-stage" class="screen" aria-label="Игровой экран">
+      <!-- Top header row: Level badge + Movie Title + Timer / Review Control -->
+      <header class="stage-header">
+        <div class="header-left">
+          <div id="stage-badge" class="stage-badge">
+            <span class="badge-diamond">◆</span>
+            <span id="stage-badge-text">Уровень 1 / 10</span>
+          </div>
+        </div>
+
+        <div class="header-center">
+          <div class="title-lozenge">
+            <div class="title-lozenge-inner">
+              <h2 id="movie-title" class="movie-title">«Название фильма»</h2>
+              <p id="question-text" class="question-text">Вопрос уровня</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Play mode timer widget -->
+          <div id="timer-widget" class="timer-widget" aria-live="polite">
+            <div class="timer-ring-wrap">
+              <svg class="timer-svg" viewBox="0 0 100 100">
+                <circle class="timer-track" cx="50" cy="50" r="43" />
+                <circle id="timer-progress" class="timer-progress" cx="50" cy="50" r="43" />
+              </svg>
+              <div class="timer-value-wrap">
+                <span id="timer-seconds" class="timer-seconds">30</span>
+                <span class="timer-unit">сек</span>
+              </div>
+            </div>
+            <div class="timer-mini-actions">
+              <button id="btn-pause-timer" class="mini-pill-btn" type="button" title="Пауза / Продолжить">Пауза</button>
+              <button id="btn-finish-level" class="mini-pill-btn" type="button" title="Завершить уровень досрочно">Готово</button>
+            </div>
+          </div>
+
+          <!-- Review mode controls widget -->
+          <div id="review-widget" class="review-widget hidden">
+            <div class="review-actions-row">
+              <button id="btn-review-prev" class="mini-pill-btn" type="button" title="Предыдущий вопрос">← Назад</button>
+              <button id="btn-reveal-answer" class="reveal-btn" type="button">
+                <span class="reveal-btn-inner">Показать ответ</span>
+              </button>
+              <button id="btn-review-next" class="reveal-btn next-mode hidden" type="button">
+                <span class="reveal-btn-inner" id="btn-review-next-label">Следующий →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Center: Movie frame stage (supports 1 image or 2 side-by-side images for level 5) -->
+      <main class="stage-media-area">
+        <div id="media-frame" class="media-frame">
+          <!-- Dynamically populated with 1 or 2 .frame-slot elements -->
+        </div>
+        <div id="reveal-banner" class="reveal-banner hidden" aria-live="polite">
+          <span class="candy-burst">🍬</span>
+          <span id="reveal-banner-text">Верный ответ раскрыт! У кого совпало — берите конфетку!</span>
+          <span class="candy-burst">🍬</span>
+        </div>
+      </main>
+
+      <!-- Bottom: Classic Who Wants to Be a Millionaire 2x2 A/B/C/D answer grid -->
+      <footer class="answers-section">
+        <div class="answers-row">
+          <div class="connector-line"></div>
+          <div class="answer-lozenge" data-index="0">
+            <div class="answer-lozenge-inner">
+              <span class="ans-diamond">◆</span>
+              <span class="ans-letter">A:</span>
+              <span class="ans-text" id="opt-text-0"></span>
+              <span class="ans-candy" aria-hidden="true">🍬</span>
+            </div>
+          </div>
+          <div class="connector-mid"></div>
+          <div class="answer-lozenge" data-index="1">
+            <div class="answer-lozenge-inner">
+              <span class="ans-diamond">◆</span>
+              <span class="ans-letter">B:</span>
+              <span class="ans-text" id="opt-text-1"></span>
+              <span class="ans-candy" aria-hidden="true">🍬</span>
+            </div>
+          </div>
+          <div class="connector-line"></div>
+        </div>
+
+        <div class="answers-row">
+          <div class="connector-line"></div>
+          <div class="answer-lozenge" data-index="2">
+            <div class="answer-lozenge-inner">
+              <span class="ans-diamond">◆</span>
+              <span class="ans-letter">C:</span>
+              <span class="ans-text" id="opt-text-2"></span>
+              <span class="ans-candy" aria-hidden="true">🍬</span>
+            </div>
+          </div>
+          <div class="connector-mid"></div>
+          <div class="answer-lozenge" data-index="3">
+            <div class="answer-lozenge-inner">
+              <span class="ans-diamond">◆</span>
+              <span class="ans-letter">D:</span>
+              <span class="ans-text" id="opt-text-3"></span>
+              <span class="ans-candy" aria-hidden="true">🍬</span>
+            </div>
+          </div>
+          <div class="connector-line"></div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== SCREEN 3: INTERMEDIATE PAUSE ==================== -->
+    <section id="screen-between" class="screen" aria-label="Промежуточный экран">
+      <div class="between-card">
+        <div class="between-progress" id="between-progress-dots" aria-hidden="true"></div>
+
+        <p id="between-eyebrow" class="eyebrow">Уровень 1 завершён</p>
+        <h2 id="between-title" class="between-title">Время вышло!</h2>
+        <p id="between-subtitle" class="between-subtitle">
+          Успели записать свою букву на листочек? Переведите дух — следующий кадр откроется, когда все будут готовы.
+        </p>
+
+        <div class="between-actions">
+          <button id="btn-next-level" class="millionaire-cta" type="button">
+            <span class="cta-inner">
+              <span class="cta-diamond">◆</span>
+              <span id="btn-next-level-label">Перейти к уровню 2</span>
+              <span class="cta-diamond">◆</span>
+            </span>
+          </button>
+
+          <button id="btn-replay-level" class="ghost-link-btn" type="button">
+            ↺ Показать предыдущий уровень ещё раз
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: FINALE ==================== -->
+    <section id="screen-finale" class="screen" aria-label="Финальный экран">
+      <div class="between-card finale-card">
+        <div class="finale-icons" aria-hidden="true">🎄 🍬 ✨ 🍬 🎄</div>
+        <p class="eyebrow">Конкурс завершён</p>
+        <h2 class="main-title finale-title">С Новым годом!</h2>
+        <p class="between-subtitle">
+          Все 10 стоп-кадров разгаданы! Победителей и проигравших сегодня нет — есть только уютное кино, тёплая компания и горсть сладких конфет.
+        </p>
+
+        <div class="finale-actions">
+          <button id="btn-restart-all" class="millionaire-cta" type="button">
+            <span class="cta-inner">
+              <span class="cta-diamond">◆</span>
+              <span>Сыграть заново</span>
+              <span class="cta-diamond">◆</span>
+            </span>
+          </button>
+          <button id="btn-review-again" class="ghost-link-btn" type="button">
+            Вернуться к просмотру ответов
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Discreet Host Navigation Drawer / Modal -->
+  <div id="host-modal" class="host-modal hidden" role="dialog" aria-modal="true" aria-labelledby="host-modal-title">
+    <div class="host-modal-backdrop" id="host-modal-backdrop"></div>
+    <div class="host-modal-panel">
+      <div class="host-modal-header">
+        <h3 id="host-modal-title">Навигация ведущего</h3>
+        <button id="btn-close-modal" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="host-modal-body">
+        <div class="host-section">
+          <div class="host-section-label">Быстрые действия</div>
+          <div class="host-quick-row">
+            <button class="host-chip" id="host-go-welcome" type="button">На старт</button>
+            <button class="host-chip" id="host-go-review-1" type="button">К ответам (с 1-го)</button>
+          </div>
+        </div>
+        <div class="host-section">
+          <div class="host-section-label">Режим игры — перейти к уровню</div>
+          <div id="host-play-grid" class="host-level-grid"></div>
+        </div>
+        <div class="host-section">
+          <div class="host-section-label">Режим ответов — перейти к вопросу</div>
+          <div id="host-review-grid" class="host-level-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
